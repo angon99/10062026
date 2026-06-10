@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_04b786aa17c33c337a96012ee06a6c89 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>09/06/2026</span>
+                <span style="font-weight: bold;">9</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Zapotecos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Afromexicano</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Rarámuri</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tsotsil</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Náhuatl y Tének</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 3 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 09/06/2026 a 09/06/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        9
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_04b786aa17c33c337a96012ee06a6c89" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_04b786aa17c33c337a96012ee06a6c89 = L.map(
+                "map_04b786aa17c33c337a96012ee06a6c89",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_01e59512f9dc2634651e08cac1405051 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_01e59512f9dc2634651e08cac1405051.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_5388371975d5cf56893230ed53b1b9ec = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_388e0318e1caebc5cb588700c122cc40 = L.circleMarker(
+                [19.3281558, -99.6041444],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5388371975d5cf56893230ed53b1b9ec);
+        
+    
+        var popup_16cb3fd9bd780421acb880e00a8320db = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cd1b3ee8471c840fd22cca1df3279f27 = $(`<div id="html_cd1b3ee8471c840fd22cca1df3279f27" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidad nahua de Toluca denuncia que no han sido reconocidos como pueblo indígena</strong><br>                 <small><strong>📌Lugar:</strong> San Mateo Otzacatipan, Estado de México</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Político</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Integrantes de la comunidad nahua del municipio de Toluca, de la localidad de San Mateo Otzacatipan denunciaron                 </p>                 <a href='https://www.diarioevolucion.com.mx/comunidad-nahua-de-toluca-denuncia-que-no-han-sido-reconocidos-como-pueblo-indigena/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_16cb3fd9bd780421acb880e00a8320db.setContent(html_cd1b3ee8471c840fd22cca1df3279f27);
+            
+        
+
+        circle_marker_388e0318e1caebc5cb588700c122cc40.bindPopup(popup_16cb3fd9bd780421acb880e00a8320db)
+        ;
+
+        
+    
+    
+            circle_marker_388e0318e1caebc5cb588700c122cc40.bindTooltip(
+                `<div>
+                     Nahuas - Comunidad nahua de Toluca denuncia que no han sido reconocidos como pueblo indígena
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_5388371975d5cf56893230ed53b1b9ec.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_9f8c284bbc6ef7707807e3b8b988acf4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_517fcc2e85717a33c784e43adb19fd5c = L.circleMarker(
+                [26.1237803, -106.9089234],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_9f8c284bbc6ef7707807e3b8b988acf4);
+        
+    
+        var popup_9e87d77fc009eb8de4895ce3512ba230 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6db8a3283eaf94013fb8e2075cd84725 = $(`<div id="html_6db8a3283eaf94013fb8e2075cd84725" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Se duplican familias rarámuri que migran de la Sierra a Ciudad Juárez</strong><br>                 <small><strong>📌Lugar:</strong> Guadalupe y Calvo, Chihuahua</small><br>                 <small><strong>👥Pueblo:</strong> Rarámuri</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     La presencia de familias en Ciudad Juárez prácticamente se ha duplicado en los últimos cinco años                 </p>                 <a href='https://oem.com.mx/elheraldodejuarez/local/se-duplican-familias-raramuri-que-migran-de-la-sierra-a-ciudad-juarez-30234093' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_9e87d77fc009eb8de4895ce3512ba230.setContent(html_6db8a3283eaf94013fb8e2075cd84725);
+            
+        
+
+        circle_marker_517fcc2e85717a33c784e43adb19fd5c.bindPopup(popup_9e87d77fc009eb8de4895ce3512ba230)
+        ;
+
+        
+    
+    
+            circle_marker_517fcc2e85717a33c784e43adb19fd5c.bindTooltip(
+                `<div>
+                     Rarámuri - Se duplican familias rarámuri que migran de la Sierra a Ciudad Juárez
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ae6f22f734a152511ad28899f1a9e1b = L.circleMarker(
+                [21.5509229, -98.784191],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_9f8c284bbc6ef7707807e3b8b988acf4);
+        
+    
+        var popup_de8b959dd4e3e7b2a32df4b89e9220d5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6d4ba0dc07d95bb34baa5a727c8ad6a5 = $(`<div id="html_6d4ba0dc07d95bb34baa5a727c8ad6a5" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>En San Luis Potosí municipio de Tampamolón</strong><br>                 <small><strong>📌Lugar:</strong> Tampamolón Corona, San Luis Potosí</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl y Tének</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Momentos en la localidad de La Peña, donde mediante la fuerza pública se busca desalojar a más de cien familias indígena...                 </p>                 <a href='https://x.com/taller2006/status/2064465463762190692?s=20' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_de8b959dd4e3e7b2a32df4b89e9220d5.setContent(html_6d4ba0dc07d95bb34baa5a727c8ad6a5);
+            
+        
+
+        circle_marker_3ae6f22f734a152511ad28899f1a9e1b.bindPopup(popup_de8b959dd4e3e7b2a32df4b89e9220d5)
+        ;
+
+        
+    
+    
+            circle_marker_3ae6f22f734a152511ad28899f1a9e1b.bindTooltip(
+                `<div>
+                     Náhuatl y Tének - En San Luis Potosí municipio de Tampamolón
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_9f8c284bbc6ef7707807e3b8b988acf4.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_8675a9eedfb5456a528cabdc76102f6c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_281431f032f7c5c2ea45990443dfb46f = L.circleMarker(
+                [16.1889599, -95.3960273],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8675a9eedfb5456a528cabdc76102f6c);
+        
+    
+        var popup_d3c11021a9cfa333ecf8aa950ec3d414 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b977406f35e80a524892d279fce235c9 = $(`<div id="html_b977406f35e80a524892d279fce235c9" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Istmo de Tehuantepec: megaproyectos alarman a comunidades y voces internacionales</strong><br>                 <small><strong>📌Lugar:</strong> Santo Domingo Tehuantepec, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapotecos</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Voces internacionales también denuncian los efectos negativos de dos grandes proyectos de inversión transnacional                 </p>                 <a href='https://fabricadeperiodismo.com/noticias/istmo-tehuantepec-megaproyectos-alarman-a-comunidades-y-voces-internacionales/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d3c11021a9cfa333ecf8aa950ec3d414.setContent(html_b977406f35e80a524892d279fce235c9);
+            
+        
+
+        circle_marker_281431f032f7c5c2ea45990443dfb46f.bindPopup(popup_d3c11021a9cfa333ecf8aa950ec3d414)
+        ;
+
+        
+    
+    
+            circle_marker_281431f032f7c5c2ea45990443dfb46f.bindTooltip(
+                `<div>
+                     Zapotecos - Istmo de Tehuantepec: megaproyectos alarman a comunidades y voces internacionales
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc5094b886121d913da604c5ead9d497 = L.circleMarker(
+                [16.1875, -97.971667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8675a9eedfb5456a528cabdc76102f6c);
+        
+    
+        var popup_6e46a7cc1b1d1939cc0d9e911d547eae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ec13baead0d539ef11506f206606add0 = $(`<div id="html_ec13baead0d539ef11506f206606add0" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Por inacción de autoridades ante riesgo de inundación, pueblo afro Collantes, Oaxaca, realiza tequio para bordear río La Arena</strong><br>                 <small><strong>📌Lugar:</strong> Collantes, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Afromexicano</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Ante promesas incumplidas, abandono e inacción de autoridades, locales, estatales y federales                 </p>                 <a href='https://www.educaoaxaca.org/por-inaccion-de-autoridades-ante-riesgo-de-inundacion-pueblo-afro-collantes-oaxaca-realiza-tequio-para-bordear-rio-la-arena/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_6e46a7cc1b1d1939cc0d9e911d547eae.setContent(html_ec13baead0d539ef11506f206606add0);
+            
+        
+
+        circle_marker_fc5094b886121d913da604c5ead9d497.bindPopup(popup_6e46a7cc1b1d1939cc0d9e911d547eae)
+        ;
+
+        
+    
+    
+            circle_marker_fc5094b886121d913da604c5ead9d497.bindTooltip(
+                `<div>
+                     Afromexicano - Por inacción de autoridades ante riesgo de inundación, pueblo afro Collantes, Oaxaca, realiza tequio para bordear río La Arena
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a494f908ee057533212215a8505648b0 = L.circleMarker(
+                [16.9307317, -92.3902027],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8675a9eedfb5456a528cabdc76102f6c);
+        
+    
+        var popup_f9f492bc2e59f74f8db9781f87883bb1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_164eff6df66f221e0638d07c15698074 = $(`<div id="html_164eff6df66f221e0638d07c15698074" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>San Juan Cancuc se convierte en foco rojo por muertes maternas en Chiapas</strong><br>                 <small><strong>📌Lugar:</strong> San Juan Cancuc, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     No solo figura entre los diez municipios con mayor pobreza y rezago                 </p>                 <a href='https://oem.com.mx/elheraldodechiapas/local/san-juan-cancuc-concentra-20-por-ciento-de-muertes-maternas-en-chiapas-30387502 social de México' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_f9f492bc2e59f74f8db9781f87883bb1.setContent(html_164eff6df66f221e0638d07c15698074);
+            
+        
+
+        circle_marker_a494f908ee057533212215a8505648b0.bindPopup(popup_f9f492bc2e59f74f8db9781f87883bb1)
+        ;
+
+        
+    
+    
+            circle_marker_a494f908ee057533212215a8505648b0.bindTooltip(
+                `<div>
+                     Tsotsil - San Juan Cancuc se convierte en foco rojo por muertes maternas en Chiapas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_8675a9eedfb5456a528cabdc76102f6c.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_81bfc44b8ce23528fe1cd6604da97dae = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_bd2fe72b9346ccb03730bbd5028d0f7c = L.circleMarker(
+                [17.8200554, -96.5091885],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_81bfc44b8ce23528fe1cd6604da97dae);
+        
+    
+        var popup_4ca80f4ef27e628f73db462f80647e19 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_22c7cd0a7c463188e510c9ce055d5515 = $(`<div id="html_22c7cd0a7c463188e510c9ce055d5515" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Emite DDHPO alerta temprana por conflicto San Felipe Usila - Santiago Tlatepusco</strong><br>                 <small><strong>📌Lugar:</strong> San Felipe Usila, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Chinanteco</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Ante el riesgo de que el conflicto por límites territoriales entre la cabecera municipal de San Felipe Usila                 </p>                 <a href='https://www.nvinoticias.com/oaxaca/politica/emite-ddhpo-alerta-temprana-por-conflicto-san-felipe-usila-santiago-tlatepusco/188683' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_4ca80f4ef27e628f73db462f80647e19.setContent(html_22c7cd0a7c463188e510c9ce055d5515);
+            
+        
+
+        circle_marker_bd2fe72b9346ccb03730bbd5028d0f7c.bindPopup(popup_4ca80f4ef27e628f73db462f80647e19)
+        ;
+
+        
+    
+    
+            circle_marker_bd2fe72b9346ccb03730bbd5028d0f7c.bindTooltip(
+                `<div>
+                     Chinanteco - Emite DDHPO alerta temprana por conflicto San Felipe Usila - Santiago Tlatepusco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9f2859803784760a22db6b69bd422b46 = L.circleMarker(
+                [19.9292412, -97.3934806],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_81bfc44b8ce23528fe1cd6604da97dae);
+        
+    
+        var popup_49ebc38abf54b3b017f260e45317b628 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_02c6974fe1646c2a09194a989e80a79d = $(`<div id="html_02c6974fe1646c2a09194a989e80a79d" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pobladores de Hueyapan protestan en Congreso tras conflicto territorial con Atempan</strong><br>                 <small><strong>📌Lugar:</strong> Hueyapan, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Se manifestaron afuera del Congreso del Estado de Puebla para exigir una solución al conflicto                 </p>                 <a href='https://elpopular.mx/ciudadania-y-gobierno/2026/06/09/pobladores-de-hueyapan-protestan-en-congreso-tras-conflicto-territorial-con-atempan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_49ebc38abf54b3b017f260e45317b628.setContent(html_02c6974fe1646c2a09194a989e80a79d);
+            
+        
+
+        circle_marker_9f2859803784760a22db6b69bd422b46.bindPopup(popup_49ebc38abf54b3b017f260e45317b628)
+        ;
+
+        
+    
+    
+            circle_marker_9f2859803784760a22db6b69bd422b46.bindTooltip(
+                `<div>
+                     Náhuatl - Pobladores de Hueyapan protestan en Congreso tras conflicto territorial con Atempan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_81bfc44b8ce23528fe1cd6604da97dae.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_5a816b356fe5135e8c827ccc4772ff58 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e3aaf60d97b4126c4aa6651387a929e7 = L.circleMarker(
+                [21.5975098, -98.9668608],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5a816b356fe5135e8c827ccc4772ff58);
+        
+    
+        var popup_e804f535560e59a282d68d283b0ef01b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ae5708555daca4ed475cd0721656819c = $(`<div id="html_ae5708555daca4ed475cd0721656819c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Mujeres Indígenas de Tancanhuitz, San Luis Potosí, denuncian planes de Fracking en la Huasteca potosina desde 2014</strong><br>                 <small><strong>📌Lugar:</strong> Tancanhuitz, San Luis Potosí</small><br>                 <small><strong>👥Pueblo:</strong> Tének y Nahua</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 09/06/2026</small><br>                 <p style="font-size:11px;">                     Tras realizarse el 5° Foro Regional en la Huasteca “No al fracking, en defensa del territorio, el agua y la vida                 </p>                 <a href='https://www.educaoaxaca.org/mujeres-indigenas-de-tancanhuitz-san-luis-potosi-denuncian-planes-de-fracking-en-la-huasteca-potosina-desde-2014/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_e804f535560e59a282d68d283b0ef01b.setContent(html_ae5708555daca4ed475cd0721656819c);
+            
+        
+
+        circle_marker_e3aaf60d97b4126c4aa6651387a929e7.bindPopup(popup_e804f535560e59a282d68d283b0ef01b)
+        ;
+
+        
+    
+    
+            circle_marker_e3aaf60d97b4126c4aa6651387a929e7.bindTooltip(
+                `<div>
+                     Tének y Nahua - Mujeres Indígenas de Tancanhuitz, San Luis Potosí, denuncian planes de Fracking en la Huasteca potosina desde 2014
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_5a816b356fe5135e8c827ccc4772ff58.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_d76e3a4f5bb68d20355a6f3f63ca13aa = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_d76e3a4f5bb68d20355a6f3f63ca13aa.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_9fa47b6ca3f9d5382167d560d0ce3985 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_9fa47b6ca3f9d5382167d560d0ce3985.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_f0cbe869eb46fb2e8a140941860586af = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_f0cbe869eb46fb2e8a140941860586af.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var feature_group_6e41135237157166939f4e50af06f7e2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_6e41135237157166939f4e50af06f7e2.addTo(map_04b786aa17c33c337a96012ee06a6c89);
+        
+    
+            var layer_control_90d2966edbc42bcfc246117132212917_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_01e59512f9dc2634651e08cac1405051,
+                },
+                overlays :  {
+                    "Pol\u00edtico" : feature_group_5388371975d5cf56893230ed53b1b9ec,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_9f8c284bbc6ef7707807e3b8b988acf4,
+                    "Social" : feature_group_8675a9eedfb5456a528cabdc76102f6c,
+                    "Agrario" : feature_group_81bfc44b8ce23528fe1cd6604da97dae,
+                    "Medioambiental" : feature_group_5a816b356fe5135e8c827ccc4772ff58,
+                    "Religioso" : feature_group_d76e3a4f5bb68d20355a6f3f63ca13aa,
+                    "Crimen organizado" : feature_group_9fa47b6ca3f9d5382167d560d0ce3985,
+                    "Electoral" : feature_group_f0cbe869eb46fb2e8a140941860586af,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_6e41135237157166939f4e50af06f7e2,
+                },
+            };
+            let layer_control_90d2966edbc42bcfc246117132212917 = L.control.layers(
+                layer_control_90d2966edbc42bcfc246117132212917_layers.base_layers,
+                layer_control_90d2966edbc42bcfc246117132212917_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_04b786aa17c33c337a96012ee06a6c89);
+
+        
+    
+            map_04b786aa17c33c337a96012ee06a6c89.fitBounds(
+                [[16.1889599, -95.3960273], [16.1875, -97.971667], [19.3281558, -99.6041444], [26.1237803, -106.9089234], [16.9307317, -92.3902027], [21.5509229, -98.784191], [17.8200554, -96.5091885], [21.5975098, -98.9668608], [19.9292412, -97.3934806]],
+                {}
+            );
+        
+</script>
+</html>
